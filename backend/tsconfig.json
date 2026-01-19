@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    /* Layout do Projeto */
+    "rootDir": "./src",           // Onde está seu código TypeScript (.ts)
+    "outDir": "./dist",          // Onde o código compilado (.js) será salvo
+
+    /* Ambiente e Módulos */
+    "target": "es2024",          // Versão do JS final. ESNext usa o que há de mais moderno.
+    "module": "nodenext",        // Essencial para usar ESM (import/export) moderno no Node.
+    "moduleResolution": "nodenext",     
+
+    /* Emissão (Outputs) */
+    "sourceMap": true,           // Cria arquivos .map para você debugar o TS direto no VS Code/Browser.
+    "removeComments": true,      // Remove comentários para diminuir o arquivo final.
+
+    /* Rigor de Tipagem (Strict) */
+    "strict": true,              // Ativa todas as checagens rigorosas (altamente recomendado).
+    "noUncheckedIndexedAccess": true, // Te obriga a checar se um valor existe ao acessar via índice (ex: lista[i]).
+    "exactOptionalPropertyTypes": true, // Impede de atribuir 'undefined' a propriedades que deveriam apenas estar ausentes.
+    "noImplicitReturns": true,   // Garante que toda função retorne algo em todos os caminhos.
+    "noUnusedLocals": true,      // Avisa se houver variáveis locais não utilizadas.
+    "useDefineForClassFields": false,
+
+    /* Performance e Interoperabilidade */
+    "skipLibCheck": true,        // Pula checagem de tipos dentro da node_modules (acelera MUITO o build).
+    "esModuleInterop": true,     // Melhora a compatibilidade ao importar bibliotecas antigas (CommonJS).
+    "forceConsistentCasingInFileNames": true, // Evita erros entre Windows (case-insensitive) e Linux (case-sensitive).
+    
+    /* Regras de Módulo Modernas */
+    // "verbatimModuleSyntax": true, // Garante que imports de tipos sejam claramente marcados (import type).
+    // "isolatedModules": true,      // Necessário para bundlers como esbuild, SWC ou o próprio Bun.
+    // "moduleDetection": "force"    // Trata todo arquivo como um módulo, evitando poluição de escopo global.
+  },
+  "include": ["src/**/*"],        // Quais pastas o TS deve observar
+  "exclude": ["node_modules", "**/*.spec.ts"] // Quais pastas ele deve ignorar
+}
